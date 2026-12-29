@@ -27,6 +27,8 @@ int main() {
 	Paddle paddleOne = {30, 250, 15, 100, 350};
 	Paddle paddleTwo = {755, 250, 15, 100, 350};
 	Ball ball = { 400, 300, 8, 250, 200 };
+	int playerOneScore = 0;
+	int playerTwoScore = 0;
 	 while (!WindowShouldClose()) {
 		  
 		 //Rendering
