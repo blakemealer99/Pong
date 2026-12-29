@@ -10,6 +10,14 @@ struct Paddle
 	float speed;
 };
 
+struct Ball
+{
+	float x;
+	float y;
+	float radius;
+	float speedX;
+	float speedY;
+};
 
 int main() {
 
@@ -18,7 +26,7 @@ int main() {
 
 	Paddle paddleOne = {30, 250, 15, 100, 350};
 	Paddle paddleTwo = {755, 250, 15, 100, 350};
-
+	Ball ball = { 400, 300, 8, 250, 200 };
 	 while (!WindowShouldClose()) {
 		  
 		 //Rendering
@@ -43,7 +51,21 @@ int main() {
 		 {
 			 paddleTwo.y += paddleTwo.speed * deltaTime;
 		 }
+
+
 		 BeginDrawing();
+
+
+		 ClearBackground(BLACK);
+		 DrawText("PONG", (800 - MeasureText("PONG", 32)) / 2, 60, 32, WHITE);
+
+		 DrawRectangleRec({ paddleOne.x, paddleOne.y, paddleOne.width, paddleOne.height }, WHITE);
+		 DrawRectangleRec({ paddleTwo.x, paddleTwo.y, paddleTwo.width, paddleTwo.height }, WHITE);
+		 DrawCircleV({ ball.x, ball.y }, ball.radius, WHITE); 
+		 // Ball Movement
+		 ball.x += ball.speedX * deltaTime;
+		 ball.y += ball.speedY * deltaTime;
+
 
 		 // Player 1 Boundaries
 		 if (paddleOne.y < 0)
@@ -66,13 +88,9 @@ int main() {
 
 		 GetScreenHeight() - paddleTwo.height;
 
-		 ClearBackground(BLACK);
-		 DrawText("PONG", (800 - MeasureText("PONG", 32)) / 2, 60, 32,  WHITE);
 
-		 DrawRectangleRec({ paddleOne.x, paddleOne.y, paddleOne.width, paddleOne.height}, WHITE );
-		 DrawRectangleRec({ paddleTwo.x, paddleTwo.y, paddleTwo.width, paddleTwo.height }, WHITE);
+		 EndDrawing(); 
 
-		 EndDrawing();
 	}
 
 
