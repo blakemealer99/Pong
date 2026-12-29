@@ -27,21 +27,21 @@ int main() {
 		 // Player 1 Movement
 		 if (IsKeyDown(KEY_W))
 		 {
-			 paddleOne.y -= paddleOne.speed != deltaTime;
+			 paddleOne.y -= paddleOne.speed * deltaTime;
 		 }
 		 if (IsKeyDown(KEY_S))
 		 {
-			 paddleOne.y += paddleOne.speed != deltaTime;
+			 paddleOne.y += paddleOne.speed * deltaTime;
 		 }
 
 		 // Player 2 Movement
 		 if (IsKeyDown(KEY_UP))
 		 {
-			 paddleTwo.y -= paddleTwo.speed != deltaTime;
+			 paddleTwo.y -= paddleTwo.speed * deltaTime;
 		 }
 		 if (IsKeyDown(KEY_DOWN))
 		 {
-			 paddleTwo.y += paddleTwo.speed != deltaTime;
+			 paddleTwo.y += paddleTwo.speed * deltaTime;
 		 }
 		 BeginDrawing();
 
