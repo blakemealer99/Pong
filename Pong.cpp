@@ -64,6 +64,24 @@ int main() {
 			gameState = PLAYING;
 		}
 
+		// Restart Game
+		if (gameState == GAME_OVER && IsKeyPressed(KEY_R))
+		{
+			playerOneScore = 0;
+			playerTwoScore = 0;
+			winner = 0;
+
+			// Reset Paddle Position
+			paddleOne = { 30, 250, 15, 100, 350 };
+			paddleTwo = { 755, 250, 15, 100, 350 };
+
+			// Reset Ball Position and Velocity
+			ball = { 400, 300, 8, 250, 200 };
+
+			// Reset Game State
+			gameState = MENU;
+		}
+
 		if (gameState == PLAYING)
 		{
 
