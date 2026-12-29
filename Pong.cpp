@@ -27,8 +27,10 @@ int main() {
 	Paddle paddleOne = {30, 250, 15, 100, 350};
 	Paddle paddleTwo = {755, 250, 15, 100, 350};
 	Ball ball = { 400, 300, 8, 250, 200 };
+
 	int playerOneScore = 0;
 	int playerTwoScore = 0;
+
 	 while (!WindowShouldClose()) {
 		  
 		 //Rendering
@@ -63,7 +65,11 @@ int main() {
 
 		 DrawRectangleRec({ paddleOne.x, paddleOne.y, paddleOne.width, paddleOne.height }, WHITE);
 		 DrawRectangleRec({ paddleTwo.x, paddleTwo.y, paddleTwo.width, paddleTwo.height }, WHITE);
-		 DrawCircleV({ ball.x, ball.y }, ball.radius, WHITE); 
+		 DrawCircleV({ ball.x, ball.y }, ball.radius, WHITE);
+
+		 DrawText(TextFormat("%d", playerOneScore), 200, 110, 40, WHITE);
+		 DrawText(TextFormat("%d", playerTwoScore), 600, 110, 40, WHITE);
+
 		 // Ball Movement
 		 ball.x += ball.speedX * deltaTime;
 		 ball.y += ball.speedY * deltaTime;
@@ -80,6 +86,28 @@ int main() {
 			 ball.speedY *= -1;
 		 }
 
+		 // Player 1 Scoring Logic
+		 if (ball.x - ball.radius > GetScreenWidth())
+		 {
+			 playerOneScore++;
+
+			 ball.x = GetScreenWidth() / 2.0f;
+			 ball.y = GetScreenHeight() / 2.0f;
+
+			 ball.speedX = -250;
+			 ball.speedY = 200;
+		 }
+		  // Player 2 Score Logic
+		 if (ball.x + ball.radius < 0)
+		 {
+			 playerTwoScore++;
+
+			 ball.x = GetScreenWidth() / 2.0f;
+			 ball.y = GetScreenHeight() / 2.0f;
+
+			 ball.speedX = 250;
+			 ball.speedY = 200;
+		 }
 
 		 // Player 1 Boundaries
 		 if (paddleOne.y < 0)
