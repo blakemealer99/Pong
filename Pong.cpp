@@ -66,6 +66,18 @@ int main() {
 		 ball.x += ball.speedX * deltaTime;
 		 ball.y += ball.speedY * deltaTime;
 
+		 // Ball Wall Collisions
+		 if (ball.y - ball.radius <= 0)
+		 {
+			 ball.y = ball.radius;
+			 ball.speedY *= -1;
+		 }
+		 if (ball.y > GetScreenHeight() - ball.radius)
+		 {
+			 ball.y = GetScreenHeight() - ball.radius;
+			 ball.speedY *= -1;
+		 }
+
 
 		 // Player 1 Boundaries
 		 if (paddleOne.y < 0)
@@ -86,7 +98,27 @@ int main() {
 			 paddleTwo.y = GetScreenHeight() - paddleTwo.height;
 		 }
 
-		 GetScreenHeight() - paddleTwo.height;
+		 // Player 1 Paddle Collision
+		 if (CheckCollisionCircleRec(
+			 { ball.x, ball.y },
+			 ball.radius,
+			 { paddleOne.x, paddleOne.y, paddleOne.width, paddleOne.height })
+			 && ball.speedX < 0)
+		 {
+			 ball.x = paddleOne.x + paddleOne.width + ball.radius;
+			 ball.speedX *= -1;
+		 }
+
+		 // Player 2 Paddle Collision
+		 if (CheckCollisionCircleRec(
+			 { ball.x, ball.y },
+			 ball.radius,
+			 { paddleTwo.x, paddleTwo.y, paddleTwo.width, paddleTwo.height })
+			 && ball.speedX > 0)
+		 {
+			 ball.x = paddleTwo.x - ball.radius;
+			 ball.speedX *= -1;
+		 }
 
 
 		 EndDrawing(); 
