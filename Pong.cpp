@@ -45,6 +45,27 @@ int main() {
 		 }
 		 BeginDrawing();
 
+		 // Player 1 Boundaries
+		 if (paddleOne.y < 0)
+		 {
+			 paddleOne.y = 0;
+		 }
+		 if (paddleOne.y > GetScreenHeight() - paddleOne.height)
+		 {
+			 paddleOne.y = GetScreenHeight() - paddleOne.height;
+		 }
+
+		 if (paddleTwo.y < 0)
+		 {
+			 paddleTwo.y = 0;
+		 }
+		 if (paddleTwo.y > GetScreenHeight() - paddleTwo.height)
+		 {
+			 paddleTwo.y = GetScreenHeight() - paddleTwo.height;
+		 }
+
+		 GetScreenHeight() - paddleTwo.height;
+
 		 ClearBackground(BLACK);
 		 DrawText("PONG", (800 - MeasureText("PONG", 32)) / 2, 60, 32,  WHITE);
 
