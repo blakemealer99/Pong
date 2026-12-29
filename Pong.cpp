@@ -39,6 +39,8 @@ int main() {
 
 	int playerOneScore = 0;
 	int playerTwoScore = 0;
+	const int winningScore = 10;
+	int winner = 0;
 
 	while (!WindowShouldClose()) {
 
@@ -49,6 +51,17 @@ int main() {
 		if (gameState == MENU && IsKeyPressed(KEY_SPACE))
 		{
 		gameState = PLAYING;
+		}
+
+		// Pause Game
+		if (gameState == PLAYING && IsKeyPressed(KEY_P))
+		{
+			gameState = PAUSED;
+		}
+
+		else if (gameState == PAUSED && IsKeyPressed(KEY_P))
+		{
+			gameState = PLAYING;
 		}
 
 		if (gameState == PLAYING)
@@ -168,6 +181,14 @@ int main() {
 			/////////////////////////////////////////////////////
 			// Winning Conditions
 			/////////////////////////////////////////////////////
+
+			// Player 1 Winning condition
+			if (playerOneScore >= winningScore)
+			{
+				winner = 1;
+				gameState = GAME_OVER;
+			}
+
 		}
 		  
 
@@ -189,6 +210,18 @@ int main() {
 			 DrawText("Press SPACE to Start", 260, 200, 24, WHITE);
 		 }
 
+		 if (gameState == PAUSED)
+		 {
+			 DrawText("PAUSED", 340, 200, 32, WHITE);
+			 DrawText("Press P to Resume", 290, 240, 24, WHITE);
+		 }
+
+		 if (gameState == GAME_OVER)
+		 {
+			 DrawText(TextFormat("Player %d Wins!", winner), 290, 200, 32, GREEN);
+			 DrawText("Press R to Restart", 290, 250, 24, WHITE);
+
+		 }
 		 EndDrawing(); 
 
 	}
