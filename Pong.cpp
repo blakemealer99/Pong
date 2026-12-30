@@ -78,6 +78,7 @@ int main() {
 	const float accelerationDelay = 10.0f;
 	const float accelerationRate = 25.0f;
 	const float maxBallSpeed = 550.0f;
+	bool showPerformance = true;
 
 	while (!WindowShouldClose()) {
 
@@ -88,6 +89,10 @@ int main() {
 		if (gameState == MENU && IsKeyPressed(KEY_SPACE))
 		{
 			gameState = PLAYING;
+		}
+		if (IsKeyPressed(KEY_F1))
+		{
+			showPerformance = !showPerformance;
 		}
 
 		// Pause Game
@@ -306,6 +311,15 @@ int main() {
 
 		 DrawText(TextFormat("Rally Time: %.2f s", rallyTime), 10, 10, 20, GREEN);
 		 DrawText(TextFormat("Ball Speed: %.2f px/s", currentBallSpeed), 10, 35, 20, GREEN);
+
+		 if (showPerformance)
+		 {
+			 DrawFPS(10, 65);
+
+			 DrawText(TextFormat("Frame Time: %.2f ms",
+				 deltaTime * 1000.0f), 10, 90, 20, GREEN);
+		 }
+
 		 EndDrawing(); 
 
 	}
