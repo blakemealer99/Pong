@@ -1,5 +1,6 @@
 #include "raylib.h" 
 #include <cmath>
+#include <chrono>
 
 struct Paddle
 {
@@ -84,6 +85,10 @@ int main() {
 	float minFrameTime = 0.0f;
 	float maxFrameTime = 0.0f;
 	float averageFrameTime = 0.0f;
+	double updateTime = 0.0;
+	double totalUpdateTime = 0.0; 
+	double averageUpdateTime = 0.0;
+	double maxUpdateTime = 0.0;
 
 	while (!WindowShouldClose()) {
 
@@ -180,6 +185,8 @@ int main() {
 			}
 
 			rallyTime += deltaTime;
+
+			auto updateStart = std::chrono::steady_clock::now();
 
 			// player Movement
 			////////////////////////////////////////////////////
@@ -301,7 +308,19 @@ int main() {
 				winner = 2;
 				gameState = GAME_OVER;
 			}
+			
+			auto updateEnd = std::chrono::steady_clock::now();
+			updateTime = std::chrono::duration<double, std::micro>(
+				updateEnd - updateStart
+			).count();
 
+			totalUpdateTime += updateTime;
+			averageUpdateTime = totalUpdateTime / frameCount;
+
+			if (updateTime > maxUpdateTime)
+			{
+				maxUpdateTime = updateTime;
+			}
 		}
 		  
 
@@ -354,6 +373,9 @@ int main() {
 			 DrawText(TextFormat("Maximum: %.2f ms", maxFrameTime), 520, 60, 20, GREEN);
 			 DrawText(TextFormat("Frames: %.d ms", frameCount), 520, 85, 20, GREEN);
 
+			 DrawText(TextFormat("Update: %.2f us", updateTime), 250, 510, 20, GREEN);
+			 DrawText(TextFormat("Avg Update: %.2f us", averageUpdateTime), 250, 535, 20, GREEN);
+			 DrawText(TextFormat("Max Update: %.2f us", maxUpdateTime), 250, 560, 20, GREEN);
 		 }
 
 		 EndDrawing(); 
