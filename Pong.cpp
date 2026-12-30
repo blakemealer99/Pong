@@ -224,10 +224,17 @@ int main() {
 			// Winning Conditions
 			/////////////////////////////////////////////////////
 
-			// Player 1 Winning condition
+			// Player 1 Winning Condition
 			if (playerOneScore >= winningScore)
 			{
 				winner = 1;
+				gameState = GAME_OVER;
+			}
+
+			// Player 2 Winning Condition
+			if (playerTwoScore >= winningScore)
+			{
+				winner = 2;
 				gameState = GAME_OVER;
 			}
 
