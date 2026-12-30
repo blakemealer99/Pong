@@ -76,7 +76,7 @@ int main() {
 	int winner = 0;
 	float rallyTime = 0.0f;
 	const float accelerationDelay = 10.0f;
-	const float accelerationRate = 75.0f;
+	const float accelerationRate = 25.0f;
 	const float maxBallSpeed = 550.0f;
 
 	while (!WindowShouldClose()) {
@@ -107,6 +107,7 @@ int main() {
 			playerOneScore = 0;
 			playerTwoScore = 0;
 			winner = 0;
+			rallyTime = 0.0f;
 
 			// Reset Paddle Position
 			paddleOne = { 30, 250, 15, 100, 350 };
@@ -114,6 +115,7 @@ int main() {
 
 			// Reset Ball Position and Velocity
 			ResetBall(ball);
+			rallyTime = 0.0f;
 
 			// Reset Game State
 			gameState = MENU;
@@ -181,11 +183,11 @@ int main() {
 			if (paddleTwo.y < 0)
 			{
 				paddleTwo.y = 0;
-				}
+			}
 				if (paddleTwo.y > GetScreenHeight() - paddleTwo.height)
 				{
-				paddleTwo.y = GetScreenHeight() - paddleTwo.height;
-			}
+					paddleTwo.y = GetScreenHeight() - paddleTwo.height;
+				}
 			/////////////////////////////////////////////////////
 			// Ball Movement
 			/////////////////////////////////////////////////////
@@ -200,12 +202,12 @@ int main() {
 			{
 				ball.y = ball.radius;
 				ball.speedY *= -1;
-				}
+			}
 				if (ball.y > GetScreenHeight() - ball.radius)
 				{
-				ball.y = GetScreenHeight() - ball.radius;
-				ball.speedY *= -1;
-			}
+					ball.y = GetScreenHeight() - ball.radius;
+					ball.speedY *= -1;
+				}
 			/////////////////////////////////////////////////////
 			// Paddle Collisions
 			/////////////////////////////////////////////////////
@@ -238,13 +240,14 @@ int main() {
 			{
 				playerOneScore++;
 				ResetBall(ball);
-
+				rallyTime = 0.0f;
 			}
 			// Player 2 Score Logic
 			if (ball.x + ball.radius < 0)
 			{
 				playerTwoScore++;
 				ResetBall(ball);
+				rallyTime = 0.0f;
 			}
 			/////////////////////////////////////////////////////
 			// Winning Conditions
