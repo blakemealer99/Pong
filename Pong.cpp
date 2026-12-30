@@ -61,13 +61,86 @@ void ResetBall(Ball& ball)
 	 ball.speedX = speed * std::cos(radians);
 	 ball.speedY = speed * std::sin(radians);
 }
+void BenchmarkCollision()
+{
+	const int iterations = 1000000; 
+	Rectangle testPaddle = { 30, 250, 15, 100 };
+	int collisionCount = 0;
+
+	auto startTime = std::chrono::steady_clock::now();
+	for (int i = 0; i < iterations; i++)
+	{
+		Vector2 testBall = {
+			10.0f + (i % 64),
+			230.0f + ((i / 64) % 16) * 10
+		};
+
+		if (CheckCollisionCircleRec(testBall, 8.0f, testPaddle))
+		{
+			collisionCount++;
+		}
+	}
+	auto endTime = std::chrono::steady_clock::now();
+
+	double benchmarkTime = std::chrono::duration<double, std::milli>(
+		endTime - startTime
+	).count();
+
+	double timePerCheck = (benchmarkTime * 1000000.0) / iterations;
+
+	TraceLog(LOG_INFO, "Collision Checks: %d", iterations);
+	TraceLog(LOG_INFO, "Collision detected: %d", collisionCount);
+	TraceLog(LOG_INFO, "Benchmark Time: %4f ms", benchmarkTime);
+	TraceLog(LOG_INFO, "Time Per Check: %.2f ms", timePerCheck);
+}
+void UpdatePaddle(Paddle& paddle, int upKey, int downKey, float deltaTime)
+{
+	if (IsKeyDown(upKey))
+	{
+		paddle.y -= paddle.speed * deltaTime;
+	}
+	if (IsKeyDown(downKey))
+	{
+		paddle.y += paddle.speed * deltaTime;
+	}
+}
+void ClampRaddle(Paddle& paddle)
+{
+	// Boundary Logic
+	Paddle paddleOne = { 30, 250, 15, 100, 350 };
+	Paddle paddleTwo = { 755, 250, 15, 100, 350 };
+	// Player 1 Boundaries
+	if (paddleOne.y < 0)
+	{
+		paddleOne.y = 0;
+	}
+	if (paddleOne.y > GetScreenHeight() - paddleOne.height)
+	{
+		paddleOne.y = GetScreenHeight() - paddleOne.height;
+	}
+	// Player 2 Boundaries
+	if (paddleTwo.y < 0)
+	{
+		paddleTwo.y = 0;
+	}
+	if (paddleTwo.y > GetScreenHeight() - paddleTwo.height)
+	{
+		paddleTwo.y = GetScreenHeight() - paddleTwo.height;
+	}
+}
+void DrawPaddle(const Paddle& paddle)
+	{
+		DrawRectangleRec(
+			{ paddle.x, paddle.y, paddle.width, paddle.height }, WHITE
+
+			);
+	}
 int main() {
 
 	InitWindow(800, 600, "Meaelr Interactive - Pong");
 	SetTargetFPS(60);
-
-	Paddle paddleOne = {30, 250, 15, 100, 350};
-	Paddle paddleTwo = {755, 250, 15, 100, 350};
+	Paddle paddleOne = { 30, 250, 15, 100, 350 };
+	Paddle paddleTwo = { 755, 250, 15, 100, 350 };
 	Ball ball = { 400, 300, 8, 250, 200 };
 	GameState gameState = MENU;
 
@@ -111,6 +184,11 @@ int main() {
 			averageFrameTime = 0.0f;
 			minFrameTime = 0.0f;
 			maxFrameTime = 0.0f;
+		}
+
+		if (gameState == PAUSED && IsKeyPressed(KEY_F3))
+		{
+			BenchmarkCollision();
 		}
 
 		// Pause Game
@@ -191,46 +269,15 @@ int main() {
 			// player Movement
 			////////////////////////////////////////////////////
 			// Player 1 Movement
-			if (IsKeyDown(KEY_W))
-			{
-				paddleOne.y -= paddleOne.speed * deltaTime;
-			}
-			if (IsKeyDown(KEY_S))
-			{
-				paddleOne.y += paddleOne.speed * deltaTime;
-			}
+			UpdatePaddle(paddleOne, KEY_W, KEY_S, deltaTime);
 
 			// Player 2 Movement
-			if (IsKeyDown(KEY_UP))
-			{
-				paddleTwo.y -= paddleTwo.speed * deltaTime;
-			}
-			if (IsKeyDown(KEY_DOWN))
-			{
-				paddleTwo.y += paddleTwo.speed * deltaTime;
-			}
+			UpdatePaddle(paddleTwo, KEY_UP, KEY_DOWN, deltaTime);
 			/////////////////////////////////////////////////////
 			// Paddle Boundaries
-			/////////////////////////////////////////////////////
-			// Player 1 Boundaries
-			if (paddleOne.y < 0)
-			{
-				paddleOne.y = 0;
-			}
-			if (paddleOne.y > GetScreenHeight() - paddleOne.height)
-			{
-				paddleOne.y = GetScreenHeight() - paddleOne.height;
-			}
-			// Player 2 Boundaries
-			if (paddleTwo.y < 0)
-			{
-				paddleTwo.y = 0;
-			}
-				if (paddleTwo.y > GetScreenHeight() - paddleTwo.height)
-				{
-					paddleTwo.y = GetScreenHeight() - paddleTwo.height;
-				}
-			/////////////////////////////////////////////////////
+			ClampRaddle(paddleOne);
+			ClampRaddle(paddleTwo);
+			
 			// Ball Movement
 			/////////////////////////////////////////////////////
 			// Ball Movement
@@ -330,8 +377,8 @@ int main() {
 		 ClearBackground(BLACK);
 		 DrawText("PONG", (800 - MeasureText("PONG", 32)) / 2, 60, 32, WHITE);
 
-		 DrawRectangleRec({ paddleOne.x, paddleOne.y, paddleOne.width, paddleOne.height }, WHITE);
-		 DrawRectangleRec({ paddleTwo.x, paddleTwo.y, paddleTwo.width, paddleTwo.height }, WHITE);
+		 DrawPaddle(paddleOne);
+		 DrawPaddle(paddleTwo);
 		 DrawCircleV({ ball.x, ball.y }, ball.radius, WHITE);
 
 		 DrawText(TextFormat("%d", playerOneScore), 200, 110, 40, WHITE);

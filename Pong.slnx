@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Pong.vcxproj" />
+  <Project Path="Pong.vcxproj" Id="c5f5f3c6-89f8-4749-93e7-ff7b113491e1" />
 </Solution>
