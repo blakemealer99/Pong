@@ -79,6 +79,11 @@ int main() {
 	const float accelerationRate = 25.0f;
 	const float maxBallSpeed = 550.0f;
 	bool showPerformance = true;
+	int frameCount = 0;
+	double totalFrameTime = 0.0;
+	float minFrameTime = 0.0f;
+	float maxFrameTime = 0.0f;
+	float averageFrameTime = 0.0f;
 
 	while (!WindowShouldClose()) {
 
@@ -93,6 +98,14 @@ int main() {
 		if (IsKeyPressed(KEY_F1))
 		{
 			showPerformance = !showPerformance;
+		}
+		if (IsKeyPressed(KEY_F2))
+		{
+			frameCount = 0;
+			totalFrameTime = 0.0;
+			averageFrameTime = 0.0f;
+			minFrameTime = 0.0f;
+			maxFrameTime = 0.0f;
 		}
 
 		// Pause Game
@@ -147,6 +160,23 @@ int main() {
 					ball.speedX *= scale;
 					ball.speedY *= scale;
 				}
+			}
+
+			// Frame Time Statistics
+			float frameTimeMs = deltaTime * 1000.0f;
+
+			frameCount++;
+			totalFrameTime += frameTimeMs;
+
+			averageFrameTime = totalFrameTime / frameCount;
+
+			if (frameCount == 1 || frameTimeMs < minFrameTime)
+			{
+				minFrameTime = frameTimeMs;
+			}
+			if (frameTimeMs > maxFrameTime)
+			{
+				maxFrameTime = frameTimeMs;
 			}
 
 			rallyTime += deltaTime;
@@ -318,6 +348,12 @@ int main() {
 
 			 DrawText(TextFormat("Frame Time: %.2f ms",
 				 deltaTime * 1000.0f), 10, 90, 20, GREEN);
+
+			 DrawText(TextFormat("Average: %.2f ms", averageFrameTime), 520, 10, 20, GREEN);
+			 DrawText(TextFormat("Minimum: %.2f ms", minFrameTime), 520, 35, 20, GREEN);
+			 DrawText(TextFormat("Maximum: %.2f ms", maxFrameTime), 520, 60, 20, GREEN);
+			 DrawText(TextFormat("Frames: %.d ms", frameCount), 520, 85, 20, GREEN);
+
 		 }
 
 		 EndDrawing(); 
