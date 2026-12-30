@@ -104,29 +104,18 @@ void UpdatePaddle(Paddle& paddle, int upKey, int downKey, float deltaTime)
 		paddle.y += paddle.speed * deltaTime;
 	}
 }
-void ClampRaddle(Paddle& paddle)
+void ClampPaddle(Paddle& paddle)
 {
-	// Boundary Logic
-	Paddle paddleOne = { 30, 250, 15, 100, 350 };
-	Paddle paddleTwo = { 755, 250, 15, 100, 350 };
-	// Player 1 Boundaries
-	if (paddleOne.y < 0)
+	// Top Boundary
+	if (paddle.y < 0)
 	{
-		paddleOne.y = 0;
+		paddle.y = 0;
 	}
-	if (paddleOne.y > GetScreenHeight() - paddleOne.height)
+	// Bottom Boundary 
+	if (paddle.y > GetScreenHeight() - paddle.height)
 	{
-		paddleOne.y = GetScreenHeight() - paddleOne.height;
-	}
-	// Player 2 Boundaries
-	if (paddleTwo.y < 0)
-	{
-		paddleTwo.y = 0;
-	}
-	if (paddleTwo.y > GetScreenHeight() - paddleTwo.height)
-	{
-		paddleTwo.y = GetScreenHeight() - paddleTwo.height;
-	}
+		paddle.y = GetScreenHeight() - paddle.height;
+	} 
 }
 void DrawPaddle(const Paddle& paddle)
 	{
@@ -275,8 +264,8 @@ int main() {
 			UpdatePaddle(paddleTwo, KEY_UP, KEY_DOWN, deltaTime);
 			/////////////////////////////////////////////////////
 			// Paddle Boundaries
-			ClampRaddle(paddleOne);
-			ClampRaddle(paddleTwo);
+			ClampPaddle(paddleOne);
+			ClampPaddle(paddleTwo);
 			
 			// Ball Movement
 			/////////////////////////////////////////////////////
@@ -423,6 +412,8 @@ int main() {
 			 DrawText(TextFormat("Update: %.2f us", updateTime), 250, 510, 20, GREEN);
 			 DrawText(TextFormat("Avg Update: %.2f us", averageUpdateTime), 250, 535, 20, GREEN);
 			 DrawText(TextFormat("Max Update: %.2f us", maxUpdateTime), 250, 560, 20, GREEN);
+
+			 DrawText(TextFormat("Press F1 to Hide"), 575, 560, 20, GREEN);
 		 }
 
 		 EndDrawing(); 
