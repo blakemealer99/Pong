@@ -1,5 +1,5 @@
 #include "raylib.h" 
-
+#include <cmath>
 
 struct Paddle
 {
@@ -31,9 +31,34 @@ void ResetBall(Ball& ball)
 	ball.x = GetScreenWidth() / 2.0f;
 	ball.y = GetScreenHeight() / 2.0f;
 
-	ball.speedX = GetRandomValue(0, 1) == 0 ? -250 : 250;
-	ball.speedY = GetRandomValue(0, 1) == 0 ? -200 : 200;
+	 const float speed = 320.0f;
+	
+	 static int previousAngle = -1;
 
+	 int angle;
+	 int difference;
+
+	 do
+	 {
+		 angle = GetRandomValue(-40, 40);
+		 if (GetRandomValue(0, 1) == 1)
+		 {
+			 angle += 180;
+		 }
+		 if (angle < 0)
+		 {
+			 angle += 360;
+		 }
+
+		 difference = std::abs(angle - previousAngle);
+	 } while (angle == 0 || angle == 180 ||
+		 (previousAngle != -1 &&
+			 (difference < 30 || difference > 330)));
+	 previousAngle = angle;
+	 float radians = angle * DEG2RAD;
+
+	 ball.speedX = speed * std::cos(radians);
+	 ball.speedY = speed * std::sin(radians);
 }
 int main() {
 
