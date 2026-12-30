@@ -26,7 +26,15 @@ enum GameState
 	PAUSED, 
 	GAME_OVER
 };
+void ResetBall(Ball& ball)
+{
+	ball.x = GetScreenWidth() / 2.0f;
+	ball.y = GetScreenHeight() / 2.0f;
 
+	ball.speedX = GetRandomValue(0, 1) == 0 ? -250 : 250;
+	ball.speedY = GetRandomValue(0, 1) == 0 ? -200 : 200;
+
+}
 int main() {
 
 	InitWindow(800, 600, "Meaelr Interactive - Pong");
@@ -76,7 +84,7 @@ int main() {
 			paddleTwo = { 755, 250, 15, 100, 350 };
 
 			// Reset Ball Position and Velocity
-			ball = { 400, 300, 8, 250, 200 };
+			ResetBall(ball);
 
 			// Reset Game State
 			gameState = MENU;
@@ -178,23 +186,14 @@ int main() {
 			if (ball.x - ball.radius > GetScreenWidth())
 			{
 				playerOneScore++;
+				ResetBall(ball);
 
-				ball.x = GetScreenWidth() / 2.0f;
-				ball.y = GetScreenHeight() / 2.0f;
-
-				ball.speedX = -250;
-				ball.speedY = 200;
 			}
 			// Player 2 Score Logic
 			if (ball.x + ball.radius < 0)
 			{
 				playerTwoScore++;
-
-				ball.x = GetScreenWidth() / 2.0f;
-				ball.y = GetScreenHeight() / 2.0f;
-
-				ball.speedX = 250;
-				ball.speedY = 200;
+				ResetBall(ball);
 			}
 			/////////////////////////////////////////////////////
 			// Winning Conditions
