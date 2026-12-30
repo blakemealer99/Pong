@@ -74,6 +74,10 @@ int main() {
 	int playerTwoScore = 0;
 	const int winningScore = 10;
 	int winner = 0;
+	float rallyTime = 0.0f;
+	const float accelerationDelay = 10.0f;
+	const float accelerationRate = 75.0f;
+	const float maxBallSpeed = 550.0f;
 
 	while (!WindowShouldClose()) {
 
@@ -83,7 +87,7 @@ int main() {
 		// Start Game
 		if (gameState == MENU && IsKeyPressed(KEY_SPACE))
 		{
-		gameState = PLAYING;
+			gameState = PLAYING;
 		}
 
 		// Pause Game
@@ -117,6 +121,28 @@ int main() {
 
 		if (gameState == PLAYING)
 		{
+
+			// Ball Acceleration
+			if (rallyTime > accelerationDelay)
+			{
+				float currentSpeed = std::sqrt(
+					ball.speedX * ball.speedX + ball.speedY * ball.speedY);
+
+				if (currentSpeed < maxBallSpeed && currentSpeed > 0.0f)
+				{
+					float newSpeed = currentSpeed + accelerationRate * deltaTime;
+					if (newSpeed > maxBallSpeed)
+					{
+						newSpeed = maxBallSpeed;
+					}
+					float scale = newSpeed / currentSpeed;
+
+					ball.speedX *= scale;
+					ball.speedY *= scale;
+				}
+			}
+
+			rallyTime += deltaTime;
 
 			// player Movement
 			////////////////////////////////////////////////////
@@ -271,6 +297,12 @@ int main() {
 			 DrawText("Press R to Restart", 290, 250, 24, WHITE);
 
 		 }
+
+		 float currentBallSpeed = std::sqrt(
+			 ball.speedX * ball.speedX + ball.speedY * ball.speedY);
+
+		 DrawText(TextFormat("Rally Time: %.2f s", rallyTime), 10, 10, 20, GREEN);
+		 DrawText(TextFormat("Ball Speed: %.2f px/s", currentBallSpeed), 10, 35, 20, GREEN);
 		 EndDrawing(); 
 
 	}
